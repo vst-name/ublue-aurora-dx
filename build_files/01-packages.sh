@@ -64,7 +64,6 @@ extra_packages=(
 	"bpftool"
 	"kio-gdrive"
 	"graphviz"
-	"netbird"
 	"libappindicator-gtk3"
 	"libappindicator"
 	"jetbrains-mono-fonts"
@@ -76,7 +75,6 @@ app_packages=(
 	"kclock"
 	"elisa-player"
 	"smb4k"
-	"netbird-ui"
 )
 
 game_packages=(
