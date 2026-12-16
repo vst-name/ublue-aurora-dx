@@ -1,19 +1,14 @@
-[![Build Custom Image](https://github.com/vst-name/bluefin/actions/workflows/build.yml/badge.svg)](https://github.com/vst-name/bluefin/actions/workflows/build.yml)
-[![Artifact Hub](https://img.shields.io/endpoint?url=https://artifacthub.io/badge/repository/vst-name-ublue-aurora)](https://artifacthub.io/packages/search?repo=vst-name-ublue-aurora)
+[![Build Custom Image](https://github.com/vst-name/ublue-aurora-dx/actions/workflows/build.yml/badge.svg)](https://github.com/vst-name/ublue-aurora-dx/actions/workflows/build.yml)
 
 
 ![Screenshot of the image](./media/screenshot.png "Desktop")
 # Purpose
 
-This repository is meant to be a template for building your own custom Universal Blue image. This template is the recommended way to make customizations to any image published by the Universal Blue Project:
-- [Aurora](https://getaurora.dev/)
-- [Bazzite](https://bazzite.gg/)
-- [Bluefin](https://projectbluefin.io/)
-- [uCore](https://projectucore.io/)
-- [main](https://github.com/ublue-os/main/)
-- [hwe](https://github.com/ublue-os/hwe/) 
+Personal [Aurora](https://getaurora.dev/) DX image for an ASUS TUF Dash F15 (Intel + NVIDIA RTX 3070 Laptop), with extra packages and tweaks from `build_files/`.
 
-This template includes a Containerfile and a Github workflow for building the container image. As soon as the workflow is enabled in your repository, it will build the container image and push it to the Github Container Registry.
+Base image: `ghcr.io/ublue-os/aurora-dx-nvidia-open:stable` (NVIDIA open kernel modules).
+
+Switch an existing Fedora Atomic / Universal Blue install to it: `sudo bootc switch ghcr.io/vst-name/ublue-aurora-dx:latest`
 
 # Prerequisites
 
