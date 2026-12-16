@@ -1,13 +1,11 @@
 # Artifact Hub package metadata file
-version: "42.0.0"
+version: "45.0.0"
 name: vst-name-ublue-aurora-dx
 alternativeName: ublue-aurora-dx
 category: "operating-system"
-displayName: The name of the package nicely formatted (required)
-createdAt: The date this package was created (RFC3339 layout) (required)
-description: A short description of the package (required)
-logoPath: Path to the logo image file relative to the package directory (optional, but it improves package visibility)
-logoURL: The URL of the logo image (optional, an alternative to logoPath if the image is hosted somewhere else)
+displayName: "Aurora DX custom"
+createdAt: "2025-01-12T00:00:00Z"
+description: "Personal Aurora DX (NVIDIA open) bootc image with extra packages, built on ghcr.io/ublue-os/aurora-dx-nvidia-open:stable"
 homeURL: https://github.com/vst-name/ublue-aurora-dx
 appVersion: latest
 containersImages:
@@ -31,12 +29,12 @@ links:
 #   Content added here will be rendered on Artifact Hub
 install: |
   # Install
-  Use base  ISO image from [getaurora.dev](https://[github.com/vst-name/ublue-aurora-dx](https://getaurora.dev/en)) with Fedora GUI/ installer
+  Use the base ISO image from [getaurora.dev](https://getaurora.dev/en) with the Fedora GUI installer
   ## Beware
   Fedora installer has a bug - bootc system can only be installed with automatic disk partitioning(via GUI), manual disk partitioning doesn't have supported scripts for bootc system
   # Run in terminal
-  On first boot, open the terminal and COPY-PASTE-ENTER
-  `sudo rpm-ostree rebase ostree-image-signed:docker://ghcr.io/vst-nameublue-aurora-dx:latest`
+  On first boot, open the terminal and run
+  `sudo bootc switch ghcr.io/vst-name/ublue-aurora-dx:latest`
 maintainers:
 - name: Vladislav Stishenko
   email: gitHub@vst.name
