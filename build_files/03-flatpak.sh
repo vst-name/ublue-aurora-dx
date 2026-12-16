@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-set -eux pipefail
+set -euxo pipefail
 
 flatpaks_to_remove=(
     "org.gnome.DejaDup"
@@ -10,14 +10,7 @@ flatpaks_to_remove=(
     "org.fedoraproject.MediaWriter"
 )
 
-flatpaks_to_install=(
-    "com.google.Chrome"
-    "io.missioncenter.MissionCenter"
-    "com.github.tchx84.Flatseal"
-)
-
-flatpak uninstall --assumeyes --delete-data "${flatpaks_to_remove[@]}" | true
-# flatpak install --assumeyes --noninteractive "${flatpaks_to_install[@]}" | true
+flatpak uninstall --assumeyes --delete-data "${flatpaks_to_remove[@]}" || true # allow-swallow
 
 flatpak update --noninteractive
 flatpak uninstall --unused --delete-data --assumeyes
