@@ -17,10 +17,7 @@ RUN --mount=type=cache,dst=/var/cache \
     /tmp/build_files/$script || exit 1; \
     done && \
     dnf5 upgrade --bugfix -y && \
-    /tmp/build_files/99-cleanup.sh && \
-    ostree container commit;
-
-
+    /tmp/build_files/99-cleanup.sh
 
 # Lint the container for BootC compatibility
-#RUN bootc container lint
+RUN bootc container lint
