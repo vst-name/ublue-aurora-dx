@@ -16,7 +16,9 @@ RUN --mount=type=cache,dst=/var/cache \
     for script in $(ls /tmp/build_files/ | grep -v 'tmp' | grep -v '99-cleanup.sh' | sort -n); do \
     /tmp/build_files/$script || exit 1; \
     done && \
-    dnf5 upgrade --bugfix -y && \
+    dnf5 upgrade --bugfix -y -x 'kernel*' && \
+    test "$(ls /usr/lib/modules | wc -l)" -eq 1 && \
+    find /usr/lib/modules -name 'nvidia.ko*' | grep -q . && \
     /tmp/build_files/99-cleanup.sh
 
 # Lint the container for BootC compatibility

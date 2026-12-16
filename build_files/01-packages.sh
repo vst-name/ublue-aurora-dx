@@ -126,6 +126,13 @@ packages=(
 	"${gcc_packages[@]}"
 )
 
+# negativo17 (fedora-multimedia) supplies steam and the multimedia stack; if it is unreachable,
+# dnf may skip it and silently substitute packages from other repos. Fail instead.
+if [[ -z "$(dnf5 -q repoquery --repo fedora-multimedia steam)" ]]; then
+	echo "fedora-multimedia (negativo17) repo unavailable or has no steam" >&2
+	exit 1
+fi
+
 # install rpms
 dnf5 install -y "${packages[@]}" \
 	/tmp/direct_packages/*.rpm || exit 1

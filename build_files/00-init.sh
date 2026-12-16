@@ -15,5 +15,5 @@ dnf5 config-manager setopt fedora-multimedia.enabled=1
 # dnf5 config-manager setopt google-chrome.enabled=1
 
 
-dnf5 makecache
+dnf5 makecache -y
 
